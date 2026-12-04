@@ -2,8 +2,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
-import helmet from 'helmet';
+import { default as helmetImport } from 'helmet';
 import multer from 'multer';
+
+const helmet =
+  typeof helmetImport === 'function'
+    ? helmetImport
+    : (helmetImport as unknown as { default: typeof helmetImport }).default;
 import { loadConfig, type AppConfig } from './config/env.js';
 import { createSystemRoutes } from './routes/system.js';
 import { createTruckRoutes } from './routes/trucks.js';
