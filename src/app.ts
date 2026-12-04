@@ -97,3 +97,7 @@ export function createApp(deps: AppDependencies = {}): Express {
 
   return app;
 }
+
+const app = createApp();
+
+export default app;

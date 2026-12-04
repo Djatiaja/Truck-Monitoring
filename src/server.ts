@@ -4,6 +4,10 @@ import { loadConfig } from './config/env.js';
 const config = loadConfig();
 const app = createApp({ config });
 
-app.listen(config.port, () => {
-  console.log(`Truck Monitoring API listening on http://localhost:${config.port}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(config.port, () => {
+    console.log(`Truck Monitoring API listening on http://localhost:${config.port}`);
+  });
+}
+
+export default app;

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Express.js + TypeScript backend on Vercel receiving ESP32-CAM photo sequences and streaming updates via Firebase Storage & Realtime Database",
   "type": "module",
-  "main": "dist/server.js",
+  "main": "dist/app.js",
   "engines": {
     "node": ">=20.0.0"
   },
