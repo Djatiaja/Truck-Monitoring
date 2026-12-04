@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Truck Monitoring — Live Frame Viewer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="connectionDot"></span>
+        <div>
+          <h1>Truck Monitoring</h1>
+          <p class="subtitle" id="connectionStatus">Menghubungkan ke server...</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="truckSelect" aria-label="Pilih Truk">
+          <option value="">Semua Truk</option>
+        </select>
+        <button id="configToggleBtn" type="button" class="btn-secondary">Config</button>
+      </div>
+    </header>
+
+    <section id="configPanel" class="config-panel hidden">
+      <h2>Konfigurasi Supabase Client (Opsional Override Lokal)</h2>
+      <p class="hint">
+        Secara default konfigurasi diambil dari <code>/api/config/public</code>. Anda dapat mengisi JSON
+        (<code>url</code> &amp; <code>anonKey</code>) di bawah untuk pengujian lokal tanpa mengubah env server.
+      </p>
+      <textarea
+        id="supabaseConfigInput"
+        rows="4"
+        placeholder='{"url":"https://your-project.supabase.co","anonKey":"eyJ..."}'
+      ></textarea>
+      <div class="config-actions">
+        <button id="saveConfigBtn" type="button" class="btn-primary">Simpan &amp; Hubungkan</button>
+        <button id="clearConfigBtn" type="button" class="btn-secondary">Reset Override</button>
+      </div>
+    </section>
+
+    <main class="container">
+      <div id="emptyState" class="empty-state">
+        <h2>Menunggu Frame Pertama dari ESP32...</h2>
+        <p>
+          Kirim request <code>POST /api/trucks/truck-01/frame</code> dengan header
+          <code>x-api-key</code> dan body JPEG untuk melihat tampilan live di sini.
+        </p>
+      </div>
+      <section id="truckGrid" class="truck-grid"></section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
